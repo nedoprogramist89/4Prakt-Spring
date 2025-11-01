@@ -1,0 +1,33 @@
+<div th:fragment="session-info" xmlns:th="http://www.thymeleaf.org">
+    <div th:if="${sessionRemainingMinutes != null}" class="alert alert-info alert-dismissible fade show" role="alert" style="position: fixed; top: 10px; right: 10px; z-index: 1050; min-width: 280px; border: 1px solid #ddd;">
+        <span id="session-timer" style="font-size: 0.9rem;">
+            Сессия: <span th:text="${sessionRemainingMinutes}">0</span> мин <span th:text="${sessionRemainingSeconds}">0</span> сек
+        </span>
+        <button type="button" class="btn-close" data-bs-dismiss="alert" aria-label="Close"></button>
+    </div>
+
+    <script>
+        var remainingMinutes = /*[[${sessionRemainingMinutes}]]*/ 0;
+        var remainingSeconds = /*[[${sessionRemainingSeconds}]]*/ 0;
+        
+        function updateTimer() {
+            if (remainingSeconds > 0) {
+                remainingSeconds--;
+            } else if (remainingMinutes > 0) {
+                remainingMinutes--;
+                remainingSeconds = 59;
+            } else {
+                return;
+            }
+            
+            var timerElement = document.getElementById('session-timer');
+            if (timerElement) {
+                timerElement.innerHTML = remainingMinutes + ' мин. ' + remainingSeconds + ' сек.';
+            }
+        }
+        
+        if (remainingMinutes > 0 || remainingSeconds > 0) {
+            setInterval(updateTimer, 1000);
+        }
+    </script>
+</div>

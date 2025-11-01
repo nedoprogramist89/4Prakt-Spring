@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="ru" xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Регистрация</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.1.3/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link href="/css/main.css" rel="stylesheet">
+</head>
+<body>
+    <div class="container mt-5">
+        <div class="row justify-content-center">
+            <div class="col-md-5">
+                <div class="card">
+                    <div class="card-header">
+                        <h3 class="mb-0">Регистрация</h3>
+                    </div>
+                    <div class="card-body">
+                        <div th:if="${message}" class="alert alert-danger" role="alert">
+                            <span th:text="${message}"></span>
+                        </div>
+                        
+                        <form th:action="@{/registration}" th:object="${user}" method="post">
+                            <div class="mb-3">
+                                <label for="username" class="form-label">Логин</label>
+                                <input type="text" class="form-control" id="username" th:field="*{username}" required>
+                                <div th:if="${#fields.hasErrors('username')}" class="text-danger small mt-1">
+                                    <span th:errors="*{username}"></span>
+                                </div>
+                            </div>
+                            
+                            <div class="mb-3">
+                                <label for="password" class="form-label">Пароль</label>
+                                <input type="password" class="form-control" id="password" th:field="*{password}" required>
+                                <div th:if="${#fields.hasErrors('password')}" class="text-danger small mt-1">
+                                    <span th:errors="*{password}"></span>
+                                </div>
+                                <div class="form-text small mt-1">
+                                    Минимум 8 символов, заглавные и строчные буквы, цифры и специальные символы
+                                </div>
+                            </div>
+                            
+                            <div class="d-grid mb-3">
+                                <button type="submit" class="btn btn-primary">Зарегистрироваться</button>
+                            </div>
+                        </form>
+                        
+                        <div class="text-center">
+                            <a href="/login" class="btn btn-link">Вход</a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</body>
+</html>
